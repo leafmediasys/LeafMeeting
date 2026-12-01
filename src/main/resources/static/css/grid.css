@@ -1,0 +1,841 @@
+/* ==========================================================================
+   Meet Application - Grid & Conference CSS (Video Grid, Tiles, Controls, Drawers)
+   ========================================================================== */
+
+.conference-layout {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    width: 100%;
+    background-color: var(--bg-primary);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Conference Header */
+.conference-header {
+    height: 56px;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 20;
+}
+
+.meeting-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.rec-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+}
+
+.rec-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: var(--danger);
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.18);
+}
+
+/* Main Workspace */
+.conference-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Video Grid Area */
+.video-grid-container {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.video-grid {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+}
+
+.video-grid-wrapper {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.video-cards-grid {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: grid;
+    gap: 1.25rem;
+    align-content: center;
+    justify-content: center;
+}
+
+.screen-share-stage {
+    position: relative;
+    flex: 1 1 0;
+    width: 100%;
+    max-width: min(100%, 1600px);
+    max-height: 100%;
+    min-height: 0;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #000;
+}
+
+.screen-share-stage > video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+}
+
+.audio-playback-notice {
+    position: absolute;
+    top: 1rem;
+    left: 50%;
+    z-index: 25;
+    transform: translateX(-50%);
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    color: #fff;
+    background: rgba(17, 24, 39, 0.95);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+/* Individual Video Tile / Card */
+.video-tile, .video-card {
+    position: relative;
+    min-width: 0;
+    background-color: #111827;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 2px solid var(--border-color);
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 16 / 9;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.4);
+}
+
+.video-cards-grid.three-participant-layout > .video-tile {
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+}
+
+.video-tile:hover, .video-card:hover {
+    border-color: rgba(99, 102, 241, 0.5);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+}
+
+.video-tile.active-speaker {
+    border-color: var(--success);
+    box-shadow: 0 0 16px rgba(16, 185, 129, 0.5);
+}
+
+.video-tile video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background-color: #000;
+}
+
+/* Avatar / Placeholder when Camera is Off */
+.video-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #1e293b, #0f172a);
+}
+
+.video-placeholder .avatar-lg {
+    width: 72px;
+    height: 72px;
+    font-size: 1.75rem;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--primary), #8b5cf6);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.lobby-page {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    overflow: hidden;
+}
+
+.lobby-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 620px;
+    height: auto;
+    max-height: calc(100dvh - 1rem);
+    overflow: hidden;
+    padding: clamp(0.65rem, 1.5vh, 0.9rem);
+}
+
+.lobby-heading {
+    margin-bottom: 0.35rem;
+    text-align: center;
+}
+
+.lobby-heading h2 {
+    margin-bottom: 0.25rem;
+    font-size: clamp(1.15rem, 2.5vh, 1.4rem);
+}
+
+.lobby-heading p {
+    margin: 0;
+    font-size: 0.875rem;
+}
+
+.lobby-preview {
+    position: relative;
+    width: 100%;
+    height: min(30vh, 240px);
+    min-height: 120px;
+    flex: 0 1 auto;
+    margin-bottom: 0.35rem;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    border-radius: var(--radius-md);
+}
+
+.lobby-preview > video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.lobby-preview .video-placeholder {
+    display: none;
+    position: absolute;
+    inset: 0;
+}
+
+.lobby-preview .video-placeholder .avatar-lg {
+    width: 72px;
+    height: 72px;
+}
+
+.lobby-preview-controls {
+    position: absolute;
+    bottom: 0.65rem;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.lobby-audio-level {
+    margin-bottom: 0.35rem;
+}
+
+.lobby-audio-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.25rem;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.lobby-page .lobby-device-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+    margin-bottom: 0.35rem;
+}
+
+.lobby-device-grid .form-group {
+    min-width: 0;
+    margin: 0;
+}
+
+.lobby-name-field {
+    margin-bottom: 0.35rem;
+}
+
+.lobby-waiting-alert {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 0.1rem 0 0.35rem;
+    padding: 0;
+    text-align: center;
+}
+
+.lobby-waiting-alert p {
+    margin: 0;
+    flex: 1;
+    text-align: left;
+    font-size: 0.85rem;
+}
+
+.lobby-card.is-awaiting-admission .lobby-waiting-alert {
+    display: flex;
+}
+
+.lobby-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.45rem;
+    flex-shrink: 0;
+}
+
+.lobby-actions .btn {
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+}
+
+.tile-overlay {
+    position: absolute;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.participant-label {
+    background-color: rgba(0, 0, 0, 0.65);
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: white;
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.tile-status-icons {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.status-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-full);
+    background-color: rgba(0, 0, 0, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: white;
+}
+
+.status-icon.muted,
+.status-icon.muted-icon { background-color: var(--danger); }
+.status-icon.hand { background-color: var(--warning); color: #000; animation: bounce 1s infinite; }
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+/* Control Bar */
+.control-bar {
+    height: 76px;
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    z-index: 20;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.btn-ctrl {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.meeting-icon {
+    display: inline-block;
+    width: 1.25em;
+    height: 1.25em;
+    flex: 0 0 auto;
+    vertical-align: middle;
+}
+
+.btn-ctrl:hover {
+    background-color: var(--bg-surface-hover);
+    transform: translateY(-2px);
+}
+
+.btn-ctrl.active-danger {
+    background-color: var(--danger);
+    color: white;
+    border-color: var(--danger);
+}
+
+.btn-ctrl.active-hand {
+    background-color: #facc15;
+    color: #422006;
+    border-color: #eab308;
+}
+
+.btn-ctrl.active-recording {
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+.btn-ctrl.btn-record {
+    color: var(--danger);
+}
+
+.btn-ctrl.btn-record .meeting-icon circle {
+    fill: currentColor;
+}
+
+.btn-ctrl.active-recording .meeting-icon circle {
+    fill: currentColor;
+}
+
+.btn-ctrl.active-success {
+    background-color: var(--success);
+    color: white;
+    border-color: var(--success);
+}
+
+.btn-ctrl.active-blue {
+    background-color: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+.btn-leave {
+    background-color: var(--danger);
+    color: white;
+    padding: 0.625rem 1.25rem;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+}
+
+/* Side Drawers (Chat & Participants) */
+.side-drawer {
+    width: min(360px, 100%);
+    min-width: 0;
+    background-color: var(--bg-secondary);
+    border-left: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: transform 0.3s ease;
+    z-index: 15;
+}
+
+.side-drawer.hidden {
+    display: none;
+}
+
+.drawer-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.drawer-footer {
+    padding: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Chat Messages */
+.chat-msg {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    max-width: 85%;
+}
+
+.chat-msg.self {
+    align-self: flex-end;
+}
+
+.chat-msg.other {
+    align-self: flex-start;
+}
+
+.chat-bubble {
+    padding: 0.625rem 0.875rem;
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    word-break: break-word;
+}
+
+.chat-msg.self .chat-bubble {
+    background-color: var(--primary);
+    color: white;
+    border-bottom-right-radius: 2px;
+}
+
+.chat-msg.other .chat-bubble {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border-bottom-left-radius: 2px;
+}
+
+.chat-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+.chat-time {
+    white-space: nowrap;
+}
+
+/* VU Meter (Audio level indicator) */
+.vu-meter-bar {
+    width: 100%;
+    height: 6px;
+    background-color: var(--bg-primary);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.vu-meter-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--success), var(--warning), var(--danger));
+    transition: width 0.05s ease-out;
+}
+
+/* ==========================================================================
+   Meeting Ended / Left Overlay
+   ========================================================================== */
+
+#meeting-ended-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.88);
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    animation: fadeIn 0.3s ease;
+}
+
+#meeting-ended-overlay .overlay-card {
+    text-align: center;
+    padding: 2.5rem 2rem;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    max-width: 420px;
+    width: 90%;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 700px) {
+    .centered-page.lobby-page {
+        align-items: center !important;
+        padding: 0.5rem !important;
+    }
+
+    .centered-page.lobby-page > .lobby-card {
+        max-height: calc(100dvh - 1rem);
+    }
+
+    .lobby-preview {
+        height: min(24vh, 200px);
+        min-height: 110px;
+    }
+
+    .lobby-page .lobby-device-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0.5rem !important;
+    }
+
+    .lobby-device-grid .form-control {
+        padding: 0.5rem;
+        font-size: 0.8rem;
+    }
+
+    .lobby-actions .btn {
+        padding: 0.55rem 0.75rem;
+    }
+
+    .conference-header {
+        min-height: 52px;
+        height: auto;
+        padding: 0.5rem 0.75rem;
+        gap: 0.5rem;
+    }
+
+    .meeting-info {
+        min-width: 0;
+        gap: 0.5rem;
+    }
+
+    .meeting-info > div {
+        min-width: 0;
+    }
+
+    #header-meeting-title,
+    #header-meeting-code {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    #header-meeting-code {
+        margin-left: 0 !important;
+    }
+
+    .conference-header > div:last-child {
+        gap: 0.5rem !important;
+    }
+
+    .conference-header #btn-copy-invite {
+        padding: 0.35rem 0.5rem;
+        white-space: nowrap;
+    }
+
+    .video-grid-container {
+        min-width: 0;
+        padding: 0.5rem;
+    }
+
+    .video-cards-grid {
+        gap: 0.5rem;
+    }
+
+    .video-cards-grid.two-participant-layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        max-height: 100% !important;
+    }
+
+    .video-cards-grid.two-participant-layout > .video-tile {
+        height: 100%;
+        min-height: 0;
+        aspect-ratio: auto;
+    }
+
+    .video-tile,
+    .video-card {
+        border-radius: var(--radius-md);
+    }
+
+    .participant-label {
+        max-width: calc(100% - 3.5rem);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 0.7rem;
+    }
+
+    .control-bar {
+        height: auto;
+        min-height: 68px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.5rem;
+    }
+
+    .control-group {
+        gap: 0.4rem;
+    }
+
+    .btn-ctrl {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+
+    .btn-leave {
+        padding: 0.55rem 0.75rem;
+        font-size: 0.8rem;
+    }
+
+    .side-drawer:not(.hidden) {
+        position: absolute;
+        inset: 0 0 0 auto;
+        width: min(360px, 100%);
+        height: 100%;
+        box-shadow: var(--shadow-lg);
+    }
+
+    .drawer-header {
+        padding: 0.75rem 1rem;
+    }
+
+    .drawer-footer {
+        padding: 0.75rem;
+    }
+
+    #chat-form {
+        flex-wrap: wrap;
+    }
+
+    #chat-text-input {
+        flex: 1 1 60%;
+        min-width: 0;
+    }
+
+    .device-grid {
+        grid-template-columns: 1fr !important;
+        gap: 0 !important;
+    }
+}
+
+@media (max-height: 700px) {
+    .lobby-preview {
+        height: min(22vh, 170px);
+        min-height: 90px;
+    }
+
+    .lobby-heading {
+        margin-bottom: 0.3rem;
+    }
+
+    .lobby-heading h2 {
+        font-size: 1.15rem;
+    }
+
+    .lobby-card {
+        padding: 0.65rem;
+    }
+
+    .lobby-card .lobby-name-field {
+        margin-bottom: 0.35rem;
+    }
+
+    .lobby-waiting-alert {
+        margin-bottom: 0.4rem;
+    }
+}
+
+@media (max-height: 560px) {
+    .lobby-card {
+        min-height: calc(100dvh - 1rem);
+        padding: 0.5rem;
+    }
+
+    .lobby-preview {
+        height: 110px;
+        min-height: 75px;
+    }
+
+    .lobby-audio-level,
+    .lobby-page .lobby-device-grid,
+    .lobby-name-field,
+    .lobby-heading {
+        margin-bottom: 0.25rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .conference-header .rec-indicator {
+        padding: 0.2rem 0.35rem;
+    }
+
+    .conference-header .rec-indicator > span:last-child {
+        display: none;
+    }
+
+    .control-bar {
+        gap: 0.35rem;
+    }
+
+    .control-group {
+        gap: 0.25rem;
+    }
+
+    .btn-ctrl {
+        width: 36px;
+        height: 36px;
+    }
+}

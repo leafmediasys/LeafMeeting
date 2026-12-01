@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    
+    <linearGradient id="leafGrad" x1="25%" y1="88%" x2="78%" y2="12%">
+      <stop offset="0%" stop-color="#176126" />
+      <stop offset="48%" stop-color="#44A130" />
+      <stop offset="100%" stop-color="#8DE236" />
+    </linearGradient>
+
+    
+    <linearGradient id="veinGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22732B" stop-opacity="0.65" />
+      <stop offset="50%" stop-color="#287C29" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#2B7A26" stop-opacity="0.9" />
+    </linearGradient>
+  </defs>
+
+  
+  <path d="M 307 127 C 352 195, 362 275, 315 322 C 268 369, 208 362, 183 327 C 158 292, 152 225, 200 177 C 232 145, 278 132, 307 127 Z" fill="url(#leafGrad)" />
+
+  
+  <path d="M 215 344 Q 242 232 298 153 Q 246 234 217 345 Z" fill="url(#veinGrad)" />
+</svg>
